@@ -1,0 +1,32 @@
+{
+  "note": "Chạy lặp lại cấu hình tốt nhất aug_paste_640_f20 với seed=1 để đo dao động ngẫu nhiên khi đánh giá trên 24 ảnh thật và kiểm chứng tính ổn định.",
+  "real": 3,
+  "synth": {
+    "count": 47,
+    "night": 0,
+    "rain": 0,
+    "fog": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 0.8
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_person": 4,
+    "paste_car": 3,
+    "brightness": 0.2,
+    "contrast": 0.2,
+    "blur": 0.6
+  },
+  "iterations": 800,
+  "imgsz": 640,
+  "freeze": 20
+}

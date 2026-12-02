@@ -1,0 +1,32 @@
+{
+  "note": "Từ aug_paste_640_f16 (71.2 AP50), tăng freeze từ 16 lên 20 để bảo toàn gần toàn bộ backbone và neck pretrained COCO, giảm hơn nữa drift sang domain CARLA.",
+  "real": 3,
+  "synth": {
+    "count": 47,
+    "night": 0,
+    "rain": 0,
+    "fog": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 0.8
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_person": 4,
+    "paste_car": 3,
+    "brightness": 0.2,
+    "contrast": 0.2,
+    "blur": 0.6
+  },
+  "iterations": 800,
+  "imgsz": 640,
+  "freeze": 20
+}

@@ -1,0 +1,99 @@
+{
+  "name": "aug_paste_640_f22",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ aug_paste_640_f20, tăng freeze lên 22 (mức tối đa, chỉ tinh chỉnh Detect head trên tầng cuối) để kiểm tra giới hạn chống catastrophic forgetting.",
+    "real": 3,
+    "synth": {
+      "count": 47,
+      "night": 0,
+      "rain": 0,
+      "fog": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_person": 4,
+      "paste_car": 3,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "blur": 0.6
+    },
+    "iterations": 800,
+    "imgsz": 640,
+    "freeze": 22
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 47,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 109,
+  "labels": "f6e124b26d19",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 15,
+        "fp": 11,
+        "ap50": 68.0,
+        "recall": 62.5,
+        "precision": 57.7
+      },
+      "car": {
+        "support": 100,
+        "tp": 72,
+        "fp": 12,
+        "ap50": 80.5,
+        "recall": 72.0,
+        "precision": 85.7
+      },
+      "all": {
+        "support": 124,
+        "tp": 87,
+        "fp": 23,
+        "ap50": 74.2,
+        "recall": 70.2,
+        "precision": 79.1
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 6,
+        "ap50": 97.5,
+        "recall": 100.0,
+        "precision": 78.6
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 6,
+        "ap50": 98.8,
+        "recall": 100.0,
+        "precision": 88.9
+      }
+    }
+  }
+}

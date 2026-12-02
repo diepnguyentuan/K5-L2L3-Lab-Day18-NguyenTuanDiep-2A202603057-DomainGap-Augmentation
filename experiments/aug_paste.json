@@ -1,0 +1,32 @@
+{
+  "note": "Thử augmentation nâng cao dán vật thể offline (paste_person=4, paste_car=3 lên ảnh thật, 2 bản sao) để khắc phục thiếu người đi bộ nhỏ trên nền đường thật.",
+  "real": 3,
+  "synth": {
+    "count": 47,
+    "night": 0,
+    "rain": 0,
+    "fog": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 0.8
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_person": 4,
+    "paste_car": 3,
+    "brightness": 0.2,
+    "contrast": 0.2,
+    "blur": 0.6
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

@@ -1,0 +1,16 @@
+{
+  "note": "Lọc 47 ảnh synthetic ban ngày trời quang không bị xe buýt chắn (night=0, rain=0, fog=0, synth_exclude) và lặp real=3 để ảnh thật chiếm ưu thế.",
+  "real": 3,
+  "synth": {
+    "count": 47,
+    "night": 0,
+    "rain": 0,
+    "fog": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

@@ -1,0 +1,32 @@
+{
+  "note": "Giữ nguyên toàn bộ cấu hình của aug_paste (62.8 AP50), chỉ tăng độ phân giải imgsz từ 480 lên 640 để phát hiện tốt hơn xe và người kích thước nhỏ.",
+  "real": 3,
+  "synth": {
+    "count": 47,
+    "night": 0,
+    "rain": 0,
+    "fog": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5,
+    "mosaic": 0.8
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_person": 4,
+    "paste_car": 3,
+    "brightness": 0.2,
+    "contrast": 0.2,
+    "blur": 0.6
+  },
+  "iterations": 400,
+  "imgsz": 640,
+  "freeze": 10
+}

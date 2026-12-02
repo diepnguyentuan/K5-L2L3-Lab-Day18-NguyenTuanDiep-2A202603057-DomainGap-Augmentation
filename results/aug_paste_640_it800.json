@@ -1,0 +1,99 @@
+{
+  "name": "aug_paste_640_it800",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ aug_paste_640, chỉ tăng iterations từ 400 lên 800 để mô hình có đủ số bước hội tụ khi bật đồng thời mosaic, scale và dán vật thể offline.",
+    "real": 3,
+    "synth": {
+      "count": 47,
+      "night": 0,
+      "rain": 0,
+      "fog": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_person": 4,
+      "paste_car": 3,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "blur": 0.6
+    },
+    "iterations": 800,
+    "imgsz": 640,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 47,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 130,
+  "labels": "f6e124b26d19",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 15,
+        "fp": 18,
+        "ap50": 51.5,
+        "recall": 62.5,
+        "precision": 45.5
+      },
+      "car": {
+        "support": 100,
+        "tp": 70,
+        "fp": 15,
+        "ap50": 77.2,
+        "recall": 70.0,
+        "precision": 82.4
+      },
+      "all": {
+        "support": 124,
+        "tp": 85,
+        "fp": 33,
+        "ap50": 64.3,
+        "recall": 68.5,
+        "precision": 72.0
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 2,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 92.9
+      },
+      "car": {
+        "support": 22,
+        "tp": 20,
+        "fp": 1,
+        "ap50": 99.4,
+        "recall": 90.9,
+        "precision": 95.2
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 3,
+        "ap50": 99.7,
+        "recall": 95.8,
+        "precision": 93.9
+      }
+    }
+  }
+}

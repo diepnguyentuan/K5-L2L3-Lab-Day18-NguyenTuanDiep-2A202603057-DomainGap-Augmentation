@@ -1,0 +1,99 @@
+{
+  "name": "aug_paste_640",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Giữ nguyên toàn bộ cấu hình của aug_paste (62.8 AP50), chỉ tăng độ phân giải imgsz từ 480 lên 640 để phát hiện tốt hơn xe và người kích thước nhỏ.",
+    "real": 3,
+    "synth": {
+      "count": 47,
+      "night": 0,
+      "rain": 0,
+      "fog": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_person": 4,
+      "paste_car": 3,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "blur": 0.6
+    },
+    "iterations": 400,
+    "imgsz": 640,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 47,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 74,
+  "labels": "f6e124b26d19",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 16,
+        "fp": 17,
+        "ap50": 52.5,
+        "recall": 66.7,
+        "precision": 48.5
+      },
+      "car": {
+        "support": 100,
+        "tp": 73,
+        "fp": 15,
+        "ap50": 80.0,
+        "recall": 73.0,
+        "precision": 83.0
+      },
+      "all": {
+        "support": 124,
+        "tp": 89,
+        "fp": 32,
+        "ap50": 66.2,
+        "recall": 71.8,
+        "precision": 73.6
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 3,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 89.7
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 5,
+        "ap50": 98.4,
+        "recall": 95.5,
+        "precision": 80.8
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 8,
+        "ap50": 99.2,
+        "recall": 97.9,
+        "precision": 85.5
+      }
+    }
+  }
+}

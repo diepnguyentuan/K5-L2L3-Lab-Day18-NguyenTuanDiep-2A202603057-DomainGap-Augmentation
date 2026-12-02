@@ -1,0 +1,99 @@
+{
+  "name": "aug_paste_640_f20_seed1",
+  "protocol": 2,
+  "seed": 1,
+  "config": {
+    "note": "Chạy lặp lại cấu hình tốt nhất aug_paste_640_f20 với seed=1 để đo dao động ngẫu nhiên khi đánh giá trên 24 ảnh thật và kiểm chứng tính ổn định.",
+    "real": 3,
+    "synth": {
+      "count": 47,
+      "night": 0,
+      "rain": 0,
+      "fog": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_person": 4,
+      "paste_car": 3,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "blur": 0.6
+    },
+    "iterations": 800,
+    "imgsz": 640,
+    "freeze": 20
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 47,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 110,
+  "labels": "f6e124b26d19",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 15,
+        "fp": 13,
+        "ap50": 65.7,
+        "recall": 62.5,
+        "precision": 53.6
+      },
+      "car": {
+        "support": 100,
+        "tp": 70,
+        "fp": 13,
+        "ap50": 82.2,
+        "recall": 70.0,
+        "precision": 84.3
+      },
+      "all": {
+        "support": 124,
+        "tp": 85,
+        "fp": 26,
+        "ap50": 74.0,
+        "recall": 68.5,
+        "precision": 76.6
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 10,
+        "ap50": 97.8,
+        "recall": 100.0,
+        "precision": 68.8
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 10,
+        "ap50": 98.9,
+        "recall": 100.0,
+        "precision": 82.8
+      }
+    }
+  }
+}

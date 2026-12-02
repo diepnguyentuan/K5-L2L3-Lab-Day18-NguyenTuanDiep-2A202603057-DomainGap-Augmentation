@@ -1,0 +1,23 @@
+{
+  "note": "Giữ nguyên dữ liệu của mix_day_clean và chỉ bật augmentation đơn giản (fliplr, HSV, translate, scale) để đo riêng tác động của augmentation cơ bản.",
+  "real": 3,
+  "synth": {
+    "count": 47,
+    "night": 0,
+    "rain": 0,
+    "fog": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

@@ -1,0 +1,99 @@
+{
+  "name": "aug_paste_640_f20_r5",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Thử tăng tỷ lệ ảnh thật (real=5) cùng 47 ảnh synth sạch, dán vật thể offline, freeze=20, imgsz=640 và 1200 bước để head hội tụ sâu hơn trên phân phối ảnh thật.",
+    "real": 5,
+    "synth": {
+      "count": 47,
+      "night": 0,
+      "rain": 0,
+      "fog": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5,
+      "mosaic": 0.8
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_person": 4,
+      "paste_car": 3,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "blur": 0.6
+    },
+    "iterations": 1200,
+    "imgsz": 640,
+    "freeze": 20
+  },
+  "train_images": {
+    "real": 150,
+    "synth": 47,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 155,
+  "labels": "f6e124b26d19",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 24,
+        "tp": 15,
+        "fp": 12,
+        "ap50": 65.5,
+        "recall": 62.5,
+        "precision": 55.6
+      },
+      "car": {
+        "support": 100,
+        "tp": 71,
+        "fp": 14,
+        "ap50": 79.8,
+        "recall": 71.0,
+        "precision": 83.5
+      },
+      "all": {
+        "support": 124,
+        "tp": 86,
+        "fp": 26,
+        "ap50": 72.7,
+        "recall": 69.4,
+        "precision": 76.8
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 7,
+        "ap50": 97.3,
+        "recall": 100.0,
+        "precision": 75.9
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 7,
+        "ap50": 98.7,
+        "recall": 100.0,
+        "precision": 87.3
+      }
+    }
+  }
+}
